@@ -34,6 +34,16 @@
             color: #fff !important;
             transform: translateY(-2px);
         }
+        .dropdown-menu {
+            direction: rtl;
+            text-align: right;
+        }
+        .dropdown-item {
+            text-align: right;
+        }
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
         .hero-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -134,6 +144,34 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('contact') }}">اتصل بنا</a>
                     </li>
+                    @auth
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i>{{ Auth::user()->name }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">
+                                <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('signup') }}">
+                                <i class="fas fa-user-plus me-1"></i>إنشاء حساب
+                            </a>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>
@@ -141,6 +179,14 @@
 
     <!-- Main Content -->
     <main>
+        @if(session('success'))
+            <div class="container mt-3">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        @endif
         @yield('content')
     </main>
 
