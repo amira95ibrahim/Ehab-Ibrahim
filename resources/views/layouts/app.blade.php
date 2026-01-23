@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title', 'ايهاب ابراهيم سليمان')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('logo.jpg') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -34,6 +35,9 @@
             color: #fff !important;
             transform: translateY(-2px);
         }
+        .navbar-nav.mr-auto {
+            margin-right: auto !important;
+        }
         .dropdown-menu {
             direction: rtl;
             text-align: right;
@@ -62,9 +66,9 @@
             position: absolute;
             bottom: 0;
             right: 0;
-            width: 60px;
+            width: 60px; 
             height: 3px;
-            background: #764ba2;
+           /* background: #764ba2;*/
         }
         .card {
             border: none;
@@ -121,14 +125,15 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">
-                <i class="fas fa-calculator me-2"></i>ايهاب ابراهيم سليمان
+            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
+                <img src="{{ asset('logo.jpg') }}" alt="Logo" style="height: 40px; margin-left: 10px;">
+                <span>ايهاب ابراهيم سليمان</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav">
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('home') }}">الرئيسية</a>
                     </li>
@@ -144,6 +149,8 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('contact') }}">اتصل بنا</a>
                     </li>
+                </ul>
+                <ul class="navbar-nav mr-auto">
                     @auth
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
@@ -160,7 +167,8 @@
                                 </li>
                             </ul>
                         </li>
-                    @else
+                    @endauth
+                    @guest
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('login') }}">
                                 <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
@@ -171,7 +179,7 @@
                                 <i class="fas fa-user-plus me-1"></i>إنشاء حساب
                             </a>
                         </li>
-                    @endauth
+                    @endguest
                 </ul>
             </div>
         </div>
@@ -197,10 +205,10 @@
                 <h5>ايهاب ابراهيم سليمان</h5>
                 <p>نقدم لك أفضل الخدمات المحاسبية والدورات التدريبية</p>
                 <div class="social-icons mt-4">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/kaizenPublicAccountant" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.facebook.com/kaizenPublicAccountant" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.facebook.com/kaizenPublicAccountant" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/kaizenPublicAccountant" target="_blank"><i class="fab fa-linkedin"></i></a>
                 </div>
                 <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
                 <p class="mb-0">&copy; {{ date('Y') }} جميع الحقوق محفوظة</p>

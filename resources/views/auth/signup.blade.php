@@ -1,9 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'إنشاء حساب - ايهاب ابراهيم سليمان')
 
 @section('content')
-<div class="container my-5">
+<div class="container">
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
             <div class="card shadow-lg">
